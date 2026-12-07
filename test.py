@@ -112,7 +112,7 @@ def set_up_tournoi(nombre_joueurs):
                 joueurs.append(Joueur(nom, prenom, club, numero_licence))
                 i += 1
             except KeyboardInterrupt:
-                intention = input('\nQue voulez-vous annuler ? (joueur | tournoi) ? ')
+                intention = input('\nQue voulez-vous annuler ? ([joueur] | tournoi) ? ')
                 match(intention):
                     case 'tournoi':
                         raise KeyboardInterrupt
@@ -122,7 +122,7 @@ def set_up_tournoi(nombre_joueurs):
     return joueurs
 
 def main():
-    pool = 0
+    pool = Pool
     execut = input('quelle pool (1 par defaut) ? ')
 
     match(execut):
@@ -148,18 +148,18 @@ def main():
             pool = Pool(joueurs_de_pool)
 
         case _: 
-            print('error')
+            print('\nno pool of this name')
             return
 
     pool.executer_match()
-    codes_erreurs_possibles = {
+    retours_possibles = {
         0: 'un seul gagnant',
         1: 'egalite',
         2: 'trois joueurs ont le meme score',
-        3: 'tout le mode ex-aequo',
+        3: 'tout le mode ex-aequo'
     }
-    code_erreur = pool.definir_meilleur_joueur()
-    print('fini avec code d\'erreur:', code_erreur, '(' + codes_erreurs_possibles[code_erreur] + ')')
+    res = pool.definir_meilleur_joueur()
+    print('fini avec code d\'erreur:', res, '(' + retours_possibles[res] + ')')
 
 
 
