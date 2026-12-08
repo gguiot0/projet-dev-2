@@ -3,6 +3,8 @@
 from typing import overload
 from joueur import Joueur
 from match import Match#, id_match
+from tkinter import Tk, Button, TOP, Frame
+from test_tkinter import tableau, boutton
 
 
 class Pool:
@@ -42,11 +44,13 @@ class Pool:
             Match(11, self.joueur_4, self.joueur_2), 
             Match(12, self.joueur_4, self.joueur_3)
         ]
+        self.resultats = {}
         self.meilleur_joueur = Joueur
     def executer_match(self, id_match: int=FIRST_MATCH):
         """Execute le match dans la file d'attente qui correspond a l'id du match souhaite. le premier dans liste par defaut"""
 
         print('\033[32m' + 'Begining the pool !' + '\033[0m')
+        screen = Tk()
         if id_match:
             for i in self.matchs:
                 if i.id == id_match:
@@ -57,8 +61,13 @@ class Pool:
             while len(self.matchs):
                     print('\033[33m' + 'Beginning the match !' + '\033[0m')
                     m = self.matchs.pop(0)
-                    m.DefinirGagnant()
-
+                    match = m.DefinirGagnant()
+                    gagnant = match['gagnant']
+                    self.resultats[match['id']] = {'gagnant':gagnant.nom+' '+gagnant.prenom, 'points':gagnant.points}
+        data = [(m, self.resultats[m]['gagnant'], self.resultats[m]['points']) for m in self.resultats]
+        tableau(screen, 0, 0, data, ['Match id', 'Gagnant', 'Points'], 'Resultats des matchs')
+        boutton(screen, 'Afficher les resultats finaux', screen.destroy, 1, 0)
+        screen.mainloop()
     def definir_meilleur_joueur(self):
         """Determine le meilleur joueur de la pool."""
 

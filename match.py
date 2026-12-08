@@ -11,8 +11,9 @@ class Match:
         self.gagnant = Joueur
         self.egalite = False
 
-    def DefinirGagnant(self):
-        numgagnant = input('Choisissez un gagnant (1 | 2 | aleatoire par default)')
+    def DefinirGagnant(self) -> dict[str, Joueur]:
+        # numgagnant = input('Choisissez un gagnant (1 | 2 | aleatoire par default)')
+        numgagnant = ''
         if numgagnant in ('', '1', '2'):
             
             match(numgagnant):
@@ -26,7 +27,7 @@ class Match:
 
             self.gagnant.points += 1
             print('\033[31m' + 'resultats:' + '\033[0m' + ' ' + self.j1.prenom, 'VS', self.j2.prenom, '==>', self.gagnant.prenom, 'avec', self.gagnant.points, 'points')
-            return self.gagnant
+            return {'id':self.id, 'gagnant':self.gagnant}
         else:
             raise ValueError("le numero doit etre 1 ou 2")
 
