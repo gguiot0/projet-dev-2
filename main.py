@@ -24,6 +24,10 @@ for j in jou:
 def ajouter_joueur():
     pass
 
+def get_points(x: Joueur):
+    print(x)
+    return x.points
+
 def main():
     pool = Pool(jou)
     pool.executer_match()
@@ -36,6 +40,7 @@ def main():
     }
     res = pool.definir_meilleur_joueur()
     print('code de retour:', res, '(' + retours_possibles[res] + ')')
+    classement.listeJoueurs.sort(key=get_points, reverse=True)
     print('\033[36m'+'Total de la pool :'+'\033[0m')
     for j in classement.listeJoueurs:
         print(j.nom,j.prenom, ':', j.points, 'points')
