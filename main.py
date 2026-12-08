@@ -47,7 +47,6 @@ def main():
     print('\033[32m'+'Merci d\'avoir joue!'+'\033[0m')
 
 if __name__ == '__main__':
-    ajouter_joueur()
     main()
     root = Tk()
     data =[(j.nom, j.prenom, j.points) for j in classement.listeJoueurs]
