@@ -7,7 +7,6 @@ from tkinter import Tk
 from ajouter_joueurs import Introduire_Joueurs
 
 
-# Création du classement
 
 # Création des joueurs avec des classements fédéraux fictifs
 # j1 = Joueur(250, "Dupont", "Lucas")
@@ -25,6 +24,7 @@ def divide_players(joueurs: list[Joueur]):
     difference = nbr_joueurs%4
     if difference:
         print('Il manque', 4 - difference, 'joueurs pour former une pool')
+        return
 
     for j in joueurs:
         if count%5:
@@ -36,8 +36,6 @@ def divide_players(joueurs: list[Joueur]):
             tmp_pool = []
     return 
 
-# Ajout des joueurs
-
 def get_points(x: Joueur):
     return x.points
 
@@ -47,6 +45,7 @@ def main():
     intro.mainloop()
     list_joueurs = intro.liste_joueurs
     
+    # Création du classement
     classement = Classement()
     for j in list_joueurs:
         classement.ajouterJoueur(j)
