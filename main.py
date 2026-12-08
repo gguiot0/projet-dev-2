@@ -1,12 +1,9 @@
-
 from joueur import Joueur
 from pool import Pool
 from classement import Classement
 from test_tkinter import tableau, boutton
 from tkinter import Tk
 from ajouter_joueurs import Introduire_Joueurs
-
-
 
 # Création des joueurs avec des classements fédéraux fictifs
 # j1 = Joueur(250, "Dupont", "Lucas")
@@ -45,11 +42,10 @@ def main():
     intro.mainloop()
     list_joueurs = intro.liste_joueurs
     
-    # Création du classement
     classement = Classement()
     for j in list_joueurs:
         classement.ajouterJoueur(j)
-    print(list_joueurs)
+    # print(list_joueurs)
     pool = Pool(list_joueurs)
     pool.executer_match()
 
