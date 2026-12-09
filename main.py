@@ -13,50 +13,38 @@ from ajouter_joueurs import Introduire_Joueurs
 # j5 = Joueur(50, "Leroy", "Antoine")
 # jou = [j1, j2, j3, j4]
 
-def divide_players(joueurs: list[Joueur]):
-    count = 1
-    pools = []
-    tmp_pool = []
-    nbr_joueurs = len(joueurs)
-    difference = nbr_joueurs%4
-    if difference:
-        print('Il manque', 4 - difference, 'joueurs pour former une pool')
-        return
-
-    for j in joueurs:
-        if count%5:
-            tmp_pool.append(j)
-            count += 1
-        else:
-            count = 1
-            pools.append(Pool(tmp_pool))
-            tmp_pool = []
-    return 
-
 def get_points(x: Joueur):
     return x.points
 
 def main():
     intro = Introduire_Joueurs()
-    intro.get_joueurs()
     intro.mainloop()
-    list_joueurs = intro.liste_joueurs
-    
+    list_joueurs = intro.liste_joueurs[:]
+    if not len(list_joueurs):
+        print('aucun joueurs eregistres')
+        return
     classement = Classement()
-    for j in list_joueurs:
-        classement.ajouterJoueur(j)
-    # print(list_joueurs)
-    pool = Pool(list_joueurs)
-    pool.executer_match()
+    pools: list[Pool] = []
+    for i in range(len(list_joueurs)//4):
+        tmp_joueurs = list_joueurs[:4]
+        for j in tmp_joueurs:
+            classement.ajouterJoueur(list_joueurs.pop(0)) 
+        pools.append(Pool(tmp_joueurs))
+    if len(list_joueurs):
+        print('manque de joueurs / joueurs en trop :', len(list_joueurs)%4)
+        raise ValueError
+    print(pools)
 
-    retours_possibles = {
-        0: 'un seul gagnant',
-        1: 'egalite',
-        2: 'trois joueurs ont le meme score',
-        3: 'tout le mode ex-aequo'
-    }
-    res = pool.definir_meilleur_joueur()
-    print('code de retour:', res, '(' + retours_possibles[res] + ')')
+    for pool in pools:
+        pool.executer_match(dernier=(pools.index(pool) == len(pools)-1))
+        retours_possibles = {
+            0: 'un seul gagnant',
+            1: 'egalite',
+            2: 'trois joueurs ont le meme score',
+            3: 'tout le mode ex-aequo'
+        }
+        res = pool.definir_meilleur_joueur()
+        print('code de retour:', res, '(' + retours_possibles[res] + ')')
     classement.listeJoueurs.sort(key=get_points, reverse=True)
     print('\033[36m'+'Total de la pool :'+'\033[0m')
     for j in classement.listeJoueurs:

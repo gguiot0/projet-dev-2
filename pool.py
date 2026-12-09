@@ -18,16 +18,18 @@ class Pool:
     def __init__(self, joueur1: Joueur, joueur2: Joueur, joueur3: Joueur, joueur4: Joueur): ...
 
     def __init__(self, *args: Joueur | list[Joueur]):
-
+        # un seul argument (la liste)
         if len(args) == 1 and isinstance(args[0], list):
             if len(args[0]) != 4 or not all(isinstance(j, Joueur) for j in args[0]):
                 raise ValueError("La liste doit contenir exactement 4 instances de Joueur.")
 
             self.joueur_1, self.joueur_2, self.joueur_3, self.joueur_4 = list(args[0])
 
+        # les 4 arguments joueurs 
         elif len(args) == 4 and all(isinstance(j, Joueur) for j in args):
             self.joueur_1, self.joueur_2, self.joueur_3, self.joueur_4 = args
 
+        # si ni liste de 4 ni 4 joueurs alors invalide
         else:
             raise ValueError("Pool doit contenir exactement 4 joueurs.")
         self.matchs = [
@@ -46,7 +48,7 @@ class Pool:
         ]
         self.resultats = {}
         self.meilleur_joueur = Joueur
-    def executer_match(self, id_match: int=FIRST_MATCH):
+    def executer_match(self, id_match: int=FIRST_MATCH, dernier = False):
         """Execute le match dans la file d'attente qui correspond a l'id du match souhaite. le premier dans liste par defaut"""
 
         print('\033[32m' + 'Begining the pool !' + '\033[0m')
@@ -66,7 +68,10 @@ class Pool:
                     self.resultats[match['id']] = {'gagnant':gagnant.nom+' '+gagnant.prenom, 'points':gagnant.points}
         data = [(m, self.resultats[m]['gagnant'], self.resultats[m]['points']) for m in self.resultats]
         tableau(screen, 0, 0, data, ['Match id', 'Gagnant', 'Points'], 'Resultats des matchs')
-        boutton(screen, 'Afficher les resultats finaux', screen.destroy, 1, 0)
+        if dernier:
+            boutton(screen, 'Afficher les resultats finaux', screen.destroy, 1, 0)
+        else:
+            boutton(screen, 'Prochaine pool', screen.destroy, 1, 0)
         screen.mainloop()
     def definir_meilleur_joueur(self):
         """Determine le meilleur joueur de la pool."""

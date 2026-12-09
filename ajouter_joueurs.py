@@ -14,7 +14,7 @@ class Introduire_Joueurs(tk.Tk):
         self.joueur_nom = t.entry(self, 'Nom', 0, 1, self.add_pool)
         self.joueur_prenom = t.entry(self, 'Prenom', 0, 2, self.add_pool)
         self.add_joueur = t.boutton(self, 'ajouter joueur', self.add_pool, 0, 3)
-        print('liste em cours...')
+        print('liste en cours...')
         self.joueurs = Listbox(self)
         self.joueurs.grid(row=1, column=0, columnspan=4, sticky='nsew')
         t.boutton(self, 'Commancer les matchs', self.destroy, 2, 0, columnspan=4)
@@ -31,6 +31,7 @@ class Introduire_Joueurs(tk.Tk):
             self.joueur_nom.delete(0, END)
             self.joueur_prenom.delete(0, END)
             self.joueur_classement.delete(0, END)
+        self.joueur_classement.focus()
 
     def get_joueurs(self):
         return self.liste_joueurs
